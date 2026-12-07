@@ -598,7 +598,7 @@
     if (!canvas) {
       return;
     }
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    dpr = Math.min(1.5, window.devicePixelRatio || 1); // au-delà, les fils coûtent cher pour un gain invisible
     W = window.innerWidth;
     H = window.innerHeight;
     canvas.width = Math.round(W * dpr);
@@ -1390,7 +1390,6 @@
       const hCss = ch / sc;
       const deep = done; // accueil
       if (deep && pass === "front") return;
-      if (deep && !lite) ctx.filter = `blur(${(0.8 * sc).toFixed(1)}px)`;
       for (let i = 0; i < feathers.length; i += 1) {
         const f = feathers[i];
         const front = f.front;
@@ -2105,6 +2104,7 @@
   let litWords = -1;
   let activeCard = -1;
 
+  let sceneTick = false;
   function frame(now) {
     if (document.hidden) {
       requestAnimationFrame(frame);
@@ -2246,7 +2246,10 @@
       const loading = root.classList.contains("js-loading");
       const visible = loading ? 1 : 1 - heroP;
       sceneCanvas.style.opacity = visible.toFixed(3);
-      if (visible > 0.001) {
+      // Sur l'accueil immobile, l'ange flotte lentement : 30 images/s suffisent et divisent
+      // le travail par deux. Pendant le chargement et le défilement, on garde la pleine cadence.
+      sceneTick = !sceneTick;
+      if (visible > 0.001 && (loading || heroP > 0 || sceneTick)) {
         scene.draw(now, loading ? 0 : heroP);
       }
     }

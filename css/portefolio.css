@@ -99,27 +99,11 @@ button {
 
 .grain {
   position: fixed;
-  inset: -50%;
+  inset: 0;
   z-index: 50;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
   opacity: 0.05;
   pointer-events: none;
-  animation: grain 0.8s steps(4) infinite;
-}
-
-@keyframes grain {
-  0% {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(-3%, 2%);
-  }
-  50% {
-    transform: translate(2%, -3%);
-  }
-  75% {
-    transform: translate(-2%, -1%);
-  }
 }
 
 /* --- Barre du haut, rail latéral, curseur --- */
@@ -614,8 +598,7 @@ html.is-ready .hero__foot > * {
   position: relative;
   overflow: hidden;
   border-block: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 70%, transparent);
-  backdrop-filter: blur(6px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
 }
 
 .ticker__track {
@@ -3270,23 +3253,6 @@ body {
 /* Petits libellés en capitales : un léger halo doré, comme de l'encre métallique */
 .eyebrow {
   text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 35%, transparent);
-}
-
-/* Lueur de bougie : le vignettage respire très lentement */
-@keyframes candle {
-  0%, 100% { opacity: 1; }
-  23% { opacity: 0.9; }
-  41% { opacity: 0.97; }
-  62% { opacity: 0.88; }
-  80% { opacity: 0.95; }
-}
-body::after {
-  animation: candle 7s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  body::after {
-    animation: none;
-  }
 }
 
 /* ------------------------------------------------------------------ */
