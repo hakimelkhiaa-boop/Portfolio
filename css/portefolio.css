@@ -414,7 +414,7 @@ body.page--project-open .rail {
 /* --- Hero : on zoome dans une alvéole en défilant --- */
 .hero {
   position: relative;
-  height: 250vh;
+  height: 170vh; /* 70 % d'écran de défilement pour l'effet de sortie de l'accueil */
   --hero-p: 0;
 }
 
@@ -2216,7 +2216,7 @@ html.js-loading .hero__title {
     display: none;
   }
   .hero {
-    height: 200vh;
+    height: 150vh;
   }
   .projects {
     height: auto !important;
