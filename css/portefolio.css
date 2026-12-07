@@ -5,39 +5,47 @@
 
 :root {
   color-scheme: dark;
-  --bg: #0a0907;
-  --bg-2: #12100c;
-  --panel: #16130e;
-  --ink: #f3ede0;
-  --muted: rgba(243, 237, 224, 0.62);
-  --line: rgba(243, 237, 224, 0.13);
+  /* noirs chauds (brun de vieux cuir) plutôt que noir pur, texte couleur parchemin */
+  --bg: #120e0a;
+  --bg-2: #1a140f;
+  --panel: #1e1712;
+  --ink: #ece0c6;
+  --muted: rgba(236, 224, 198, 0.66);
+  --line: rgba(236, 224, 198, 0.13);
+  --oxblood: #7a2e3f; /* rouge sang de bœuf : accent secondaire, utilisé avec parcimonie */
   --accent: #d6b87a;
   --accent-ink: #19130a;
   --accent-on-dark: #d6b87a;
   --shadow: rgba(0, 0, 0, 0.5);
-  --display: "Cormorant Garamond", "GFS Baskerville", "Caladea", Georgia, serif;
-  --body: "DM Sans", system-ui, sans-serif;
-  --mono: "DM Mono", ui-monospace, monospace;
+  --display: "Pirata One", Georgia, serif;
+  --script: "Italianno", "Brush Script MT", cursive;
+  --body: "EB Garamond", Georgia, serif;
+  --mono: "Cinzel", Georgia, serif;
   --pad: clamp(20px, 4vw, 56px);
   --nav-h: 84px;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f6f5f1;
-  --bg-2: #ecebe4;
+  --bg: #f5f0e6;
+  --bg-2: #ebe3d3;
   --panel: #ffffff;
-  --ink: #14131a;
-  --muted: rgba(20, 19, 26, 0.66);
-  --line: rgba(20, 19, 26, 0.14);
-  --accent: #4b3df2;
+  --ink: rgb(29, 25, 18);
+  --muted: rgba(29, 25, 18, 0.66);
+  --line: rgba(29, 25, 18, 0.14);
+  --accent: #8c6420;
   --accent-ink: #ffffff;
-  --accent-on-dark: #b0a6ff;
+  --accent-on-dark: rgb(214, 180, 110);
   --shadow: rgba(30, 25, 70, 0.2);
 }
 
 * {
   box-sizing: border-box;
+}
+
+/* Pirata One et Italianno n'existent qu'en un seul style : pas de faux gras ni de faux italique. */
+html {
+  font-synthesis: none;
 }
 
 html {
@@ -196,7 +204,7 @@ body.page--project-open .rail {
   min-height: 38px;
   padding: 9px 16px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
   background: transparent;
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -213,7 +221,7 @@ body.page--project-open .rail {
   min-width: 44px;
   padding: 9px 12px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
   background: transparent;
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -324,9 +332,11 @@ body.page--project-open .rail {
 }
 
 .eyebrow::before {
-  width: 28px;
-  height: 1px;
+  width: 36px;
+  height: 10px;
   background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 10'%3E%3Cpath d='M0 5H25' stroke='black' stroke-width='1'/%3E%3Cpath d='M31 1l4 4-4 4-4-4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 10'%3E%3Cpath d='M0 5H25' stroke='black' stroke-width='1'/%3E%3Cpath d='M31 1l4 4-4 4-4-4z'/%3E%3C/svg%3E") center / contain no-repeat;
   content: "";
 }
 
@@ -337,7 +347,7 @@ body.page--project-open .rail {
   min-height: 52px;
   padding: 14px 26px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
   background: transparent;
   color: var(--ink);
   font-family: var(--mono);
@@ -820,7 +830,7 @@ body.page--project-open .projects__list {
   flex: 0 0 clamp(300px, 46vw, 640px);
   height: min(100%, 560px);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 0;
   overflow: hidden;
   background: var(--panel);
   cursor: pointer;
@@ -907,7 +917,7 @@ body.page--project-open .projects__list {
   left: 22px;
   padding: 5px 13px;
   border: 1px solid rgba(243, 237, 224, 0.3);
-  border-radius: 999px;
+  border-radius: 0;
   background: rgba(10, 9, 7, 0.5);
   font-family: var(--mono);
   font-size: 0.74rem;
@@ -1132,7 +1142,7 @@ body.page--project-open .projects__list {
   padding: 14px 18px;
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
-  border-radius: 14px;
+  border-radius: 0;
   background: color-mix(in srgb, var(--bg) 45%, transparent);
 }
 
@@ -1162,7 +1172,7 @@ body.page--project-open .projects__list {
   gap: 4px;
   padding: 14px 18px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 0;
   background: color-mix(in srgb, var(--bg) 40%, transparent);
   color: var(--ink);
   text-align: left;
@@ -1225,7 +1235,7 @@ body.page--project-open .projects__list {
   margin: 0;
   padding: 24px;
   border: 1px dashed var(--line);
-  border-radius: 14px;
+  border-radius: 0;
   color: var(--muted);
   text-align: center;
 }
@@ -1267,7 +1277,7 @@ body.page--project-open .projects__list {
   min-height: 0;
   margin: 0;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 0;
 }
 
 .project__photo[hidden] {
@@ -1277,7 +1287,7 @@ body.page--project-open .projects__list {
   grid-column: 1 / -1;
   grid-row: 1;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 0;
   background: color-mix(in srgb, var(--bg) 55%, transparent);
   backdrop-filter: blur(6px);
 }
@@ -1345,7 +1355,7 @@ body.page--project-open .projects__list {
   max-width: 62%;
   padding: 7px 14px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: 0;
   background: rgba(10, 9, 7, 0.62);
   backdrop-filter: blur(10px);
   color: #f3ede0;
@@ -1421,7 +1431,7 @@ body.page--project-open .projects__list {
   right: 16px;
   bottom: 14px;
   padding: 7px 14px;
-  border-radius: 999px;
+  border-radius: 0;
   background: rgba(10, 9, 7, 0.62);
   backdrop-filter: blur(10px);
   color: #f3ede0;
@@ -1491,11 +1501,11 @@ body.page--project-open .projects__list {
 @keyframes stage-in {
   from {
     opacity: 0;
-    clip-path: inset(0 0 100% 0 round 14px);
+    clip-path: inset(0 0 100% 0 round 0px);
   }
   to {
     opacity: 1;
-    clip-path: inset(0 round 14px);
+    clip-path: inset(0 round 0px);
   }
 }
 
@@ -1553,7 +1563,7 @@ body.page--project-open {
   max-width: 82vw;
   max-height: 82vh;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 0;
   object-fit: contain;
   box-shadow: 0 32px 100px var(--shadow);
 }
@@ -1676,7 +1686,7 @@ body.page--project-open {
   margin-bottom: 14vh;
   padding: clamp(26px, 3.4vw, 52px);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 0;
   background: linear-gradient(
     160deg,
     var(--panel),
@@ -1738,7 +1748,7 @@ body.page--project-open {
 .skill-card__tags li {
   padding: 6px 14px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
@@ -1813,7 +1823,7 @@ body.page--project-open {
   padding: 26px 28px;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 0;
   text-decoration: none;
   transition:
     border-color 0.3s ease,
@@ -1882,6 +1892,102 @@ body.page--project-open {
   color: var(--accent);
   font-weight: 500;
 }
+/* Liens du bas de page et mentions légales */
+.contact__footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+}
+.contact__legal {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.contact__legal:hover {
+  color: var(--accent);
+}
+.contact__legal:focus-visible,
+.legal__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.legal {
+  width: min(680px, calc(100vw - 32px));
+  max-height: min(86vh, 900px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 32px 100px var(--shadow);
+}
+.legal::backdrop {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(6px);
+}
+.legal__inner {
+  position: relative;
+  padding: clamp(24px, 5vw, 44px);
+}
+.legal__title {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-style: italic;
+  font-weight: 500;
+}
+.legal h3 {
+  margin: 26px 0 6px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.legal p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.legal a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+.legal__date {
+  margin-top: 26px !important;
+  font-size: 0.85rem;
+}
+.legal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.legal__close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .contact__top {
   font-family: var(--mono);
   font-size: 0.74rem;
@@ -1909,7 +2015,7 @@ body.page--project-open {
 
 .project__open:focus-visible {
   outline-offset: -6px;
-  border-radius: 16px;
+  border-radius: 0;
 }
 
 /* --- Indicateur « Faites défiler » --- */
@@ -2181,7 +2287,7 @@ html.js-loading .hero__title {
     max-height: 97vh;
     padding: 14px;
     overflow-y: auto;
-    border-radius: 14px;
+    border-radius: 0;
     overscroll-behavior: contain;
   }
 
@@ -2292,12 +2398,12 @@ body {
   background:
     radial-gradient(
       70% 55% at 85% -10%,
-      rgba(75, 61, 242, 0.08),
+      rgba(140, 100, 32, 0.08),
       transparent 65%
     ),
     radial-gradient(
       60% 50% at 0% 100%,
-      rgba(75, 61, 242, 0.05),
+      rgba(140, 100, 32, 0.05),
       transparent 60%
     ),
     var(--bg);
@@ -2340,7 +2446,7 @@ body.page--project-open::before {
 
 /* Accueil */
 .hero__title {
-  font-size: clamp(4.2rem, 15vw, 15rem);
+  font-size: clamp(4.4rem, 16vw, 16rem);
   font-weight: 500;
   line-height: 0.9;
   letter-spacing: calc(-0.02em + var(--hero-p) * 0.1em);
@@ -2518,7 +2624,7 @@ body.page--project-open::before {
   left: 12px;
   z-index: 300;
   padding: 12px 18px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--accent);
   color: var(--accent-ink);
   font-family: var(--mono);
@@ -2573,7 +2679,7 @@ html:not(.js) .scroll-cue {
   display: none;
   padding: 9px 16px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
   background: transparent;
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -2607,7 +2713,7 @@ html:not(.js) .scroll-cue {
     gap: 0;
     padding: 8px 20px;
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 0;
     background: var(--panel);
     box-shadow: 0 24px 60px var(--shadow);
     font-size: 0.84rem;
@@ -2689,7 +2795,7 @@ html:not(.js) .scroll-cue {
   justify-self: start;
   padding: 4px 12px;
   border: 1px solid rgba(243, 237, 224, 0.3);
-  border-radius: 999px;
+  border-radius: 0;
   color: #f3ede0;
   font-family: var(--mono);
   font-size: 0.66rem;
@@ -2770,5 +2876,558 @@ html:not(.js) .scroll-cue {
   .project:not(.project--expanded)::after,
   .skill-card::after {
     display: none;
+  }
+}
+
+
+/* Couverture Rock en Seine : on garde le haut de l'affiche (le titre du festival) */
+.project__cover img[src*="couverture-rock-en-seine"] {
+  object-position: 50% 0%;
+  transform-origin: 50% 0%;
+}
+
+/* Téléphones : l'intro des compétences passe sous le titre */
+@media (max-width: 700px) {
+  .skills__heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .skills__intro {
+    max-width: 40ch;
+  }
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Effets inspirés d'Awwwards                                          */
+/* ------------------------------------------------------------------ */
+
+/* Texte qui roule au survol : le libellé monte et son double arrive par le bas. */
+.roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: 1.25;
+}
+.roll > span {
+  display: block;
+  white-space: nowrap;
+}
+.roll > span + span {
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+/* chaque lettre part avec un léger décalage : effet de vague */
+.roll > span > span {
+  display: inline-block;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 22ms);
+}
+:is(a, button):is(:hover, :focus-visible) .roll > span > span {
+  transform: translateY(-100%);
+}
+
+/* Déformation à la vitesse : variables mises à jour par site.js pendant le défilement. */
+
+
+/* Grand mot de section en fond + teinte d'ambiance */
+.section-word {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 70% 40%, var(--ambient, transparent), transparent 65%);
+  transition: background 1.2s ease;
+}
+.section-word__text {
+  display: block;
+  padding-left: 4vw;
+  font-family: var(--display);
+  font-size: clamp(8rem, 30vw, 34rem);
+  font-style: italic;
+  line-height: 0.8;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent) 55%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  transform: translate3d(var(--word-x, 0px), 90px, 0) scale(0.94);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.section-word.is-shown .section-word__text {
+  opacity: 1;
+  transform: translate3d(var(--word-x, 0px), 0, 0) scale(1);
+}
+.js-loading .section-word {
+  display: none;
+}
+@media (max-width: 700px) {
+  .section-word__text {
+    font-size: 42vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll > span {
+    transition: none;
+  }
+  .section-word__text {
+    transition: none;
+  }
+}
+
+
+/* Police d'accent calligraphiée : mots dorés des titres, nom, signature, grands chiffres */
+.hero__line:nth-child(2),
+.ticker__item,
+.skill-card__number,
+.footer-mark,
+.project__cover--empty span,
+.legal__title,
+.section-word__text {
+  font-family: var(--script);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+/* Mots mis en valeur dans les phrases : même police que la phrase, seulement en doré */
+:is(h1, h2, h3, .hero__tagline, .contact__title) em,
+.about__text .w.hl {
+  font-family: inherit;
+  font-size: 1em;
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Direction artistique « grimoire » : ornements gravés, lettrine,      */
+/* cadres dorés, chiffres romains, vignettage                           */
+/* ------------------------------------------------------------------ */
+
+/* Ornement gravé entre les sections */
+.about::before,
+.projects::before,
+.skills::before,
+.contact::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 6;
+  width: min(1100px, 92vw);
+  height: 26px;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M0 12H90M150 12H240'/%3E%3Cpath d='M90 12c6-9 15-9 19 0c-4 9-13 9-19 0zM150 12c-6-9-15-9-19 0c4 9 13 9 19 0z'/%3E%3C/g%3E%3Cpath d='M120 2l7 10-7 10-7-10z'/%3E%3Ccircle cx='4' cy='12' r='2'/%3E%3Ccircle cx='236' cy='12' r='2'/%3E%3C/svg%3E") center / 300px 26px no-repeat, linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent) center / 100% 1px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M0 12H90M150 12H240'/%3E%3Cpath d='M90 12c6-9 15-9 19 0c-4 9-13 9-19 0zM150 12c-6-9-15-9-19 0c4 9 13 9 19 0z'/%3E%3C/g%3E%3Cpath d='M120 2l7 10-7 10-7-10z'/%3E%3Ccircle cx='4' cy='12' r='2'/%3E%3Ccircle cx='236' cy='12' r='2'/%3E%3C/svg%3E") center / 300px 26px no-repeat, linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent) center / 100% 1px no-repeat;
+  opacity: 0.75;
+  content: "";
+  pointer-events: none;
+  translate: -50% -50%;
+}
+
+/* Lettrine du texte de présentation */
+.about__text::first-letter {
+  float: left;
+  margin: 0.08em 0.08em 0 0;
+  color: var(--accent);
+  font-family: var(--display);
+  font-size: 1.95em;
+  line-height: 0.85;
+}
+
+/* Cadres dorés : un filet intérieur, comme une enluminure */
+.project:not(.project--expanded),
+.skill-card,
+.contact__link,
+.legal {
+  outline: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  outline-offset: -9px;
+}
+.project:not(.project--expanded):hover,
+.skill-card:hover,
+.contact__link:hover {
+  outline-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Chiffres romains : un peu plus d'espace entre les lettres */
+.project__number,
+.projects__counter,
+.skill-card__number {
+  letter-spacing: 0.08em;
+}
+
+/* Vignettage : les bords de l'écran s'assombrissent légèrement, comme une vieille page */
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+  content: "";
+  pointer-events: none;
+}
+:root[data-theme="light"] body::after {
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(120, 90, 40, 0.16) 100%);
+}
+/* Thème clair : papier ancien légèrement taché */
+:root[data-theme="light"] body {
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(170, 130, 60, 0.06), transparent 35%),
+    radial-gradient(circle at 85% 75%, rgba(150, 110, 50, 0.07), transparent 40%);
+}
+
+
+/* Grimoire : texte en caractères de livre ancien, un peu plus grand pour rester lisible */
+body {
+  font-size: 1.08rem;
+}
+
+/* Petits titres : l'encre se dépose lettre par lettre */
+.eyebrow .ink {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(0.25em);
+  transition:
+    opacity 0.7s ease,
+    filter 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 40ms);
+}
+.eyebrow.ink-in .ink {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* Boutons en cartouche : angles droits, double filet doré */
+.btn,
+.theme-toggle,
+.lang-toggle,
+.menu-toggle {
+  border-radius: 0;
+  outline: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  outline-offset: 3px;
+}
+.btn:hover,
+.theme-toggle:hover,
+.lang-toggle:hover,
+.menu-toggle:hover {
+  outline-color: var(--accent);
+}
+
+/* Cadres à angles droits, comme les pages d'un manuscrit */
+.project:not(.project--expanded),
+.project.project--expanded,
+.skill-card,
+.contact__link,
+.legal,
+.photo-lightbox__image,
+.project__photo img {
+  border-radius: 0 !important;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Hexagones : cartes et boutons (sauf les boutons thème et langue)     */
+/* ------------------------------------------------------------------ */
+:root {
+  --hex-btn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='7%2C0.6 93%2C0.6 99.6%2C50 93%2C99.4 7%2C99.4 0.4%2C50' fill='none' stroke='rgb%28214%2C184%2C122%29' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --hex-btn-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='7%2C0.6 93%2C0.6 99.6%2C50 93%2C99.4 7%2C99.4 0.4%2C50' fill='none' stroke='rgb%28240%2C214%2C150%29' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --hex-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='5%2C0.3 95%2C0.3 99.8%2C50 95%2C99.7 5%2C99.7 0.2%2C50' fill='none' stroke='rgba%28214%2C184%2C122%2C0.55%29' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpolygon points='6.6%2C2.4 93.4%2C2.4 97.6%2C50 93.4%2C97.6 6.6%2C97.6 2.4%2C50' fill='none' stroke='rgba%28214%2C184%2C122%2C0.28%29' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --hex-card-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='5%2C0.3 95%2C0.3 99.8%2C50 95%2C99.7 5%2C99.7 0.2%2C50' fill='none' stroke='rgb%28214%2C184%2C122%29' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpolygon points='6.6%2C2.4 93.4%2C2.4 97.6%2C50 93.4%2C97.6 6.6%2C97.6 2.4%2C50' fill='none' stroke='rgba%28214%2C184%2C122%2C0.6%29' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+:root[data-theme="light"] {
+  --hex-btn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='7%2C0.6 93%2C0.6 99.6%2C50 93%2C99.4 7%2C99.4 0.4%2C50' fill='none' stroke='rgb%28140%2C100%2C32%29' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --hex-btn-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='7%2C0.6 93%2C0.6 99.6%2C50 93%2C99.4 7%2C99.4 0.4%2C50' fill='none' stroke='rgb%28140%2C100%2C32%29' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --hex-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='5%2C0.3 95%2C0.3 99.8%2C50 95%2C99.7 5%2C99.7 0.2%2C50' fill='none' stroke='rgba%28140%2C100%2C32%2C0.6%29' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpolygon points='6.6%2C2.4 93.4%2C2.4 97.6%2C50 93.4%2C97.6 6.6%2C97.6 2.4%2C50' fill='none' stroke='rgba%28140%2C100%2C32%2C0.3%29' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --hex-card-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='5%2C0.3 95%2C0.3 99.8%2C50 95%2C99.7 5%2C99.7 0.2%2C50' fill='none' stroke='rgb%28140%2C100%2C32%29' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpolygon points='6.6%2C2.4 93.4%2C2.4 97.6%2C50 93.4%2C97.6 6.6%2C97.6 2.4%2C50' fill='none' stroke='rgba%28140%2C100%2C32%2C0.6%29' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+/* Boutons : hexagone allongé, contour doré dessiné en SVG (une bordure CSS serait coupée en biais) */
+.btn,
+.menu-toggle {
+  clip-path: polygon(7% 0, 93% 0, 100% 50%, 93% 100%, 7% 100%, 0 50%);
+  border-color: transparent !important;
+  outline: none;
+  padding-inline: 34px;
+}
+.btn:not(.btn--primary),
+.menu-toggle:not([aria-expanded="true"]) {
+  background: var(--hex-btn) center / 100% 100% no-repeat;
+}
+.btn:not(.btn--primary):hover,
+.menu-toggle:not([aria-expanded="true"]):hover {
+  background-image: var(--hex-btn-hover);
+}
+.btn:focus-visible,
+.menu-toggle:focus-visible {
+  outline: none;
+  filter: drop-shadow(0 0 0 var(--accent)) brightness(1.15);
+  background-image: var(--hex-btn-hover);
+}
+
+/* Cartes : hexagone, double filet doré par-dessus l'image */
+.project:not(.project--expanded),
+.skill-card,
+.contact__link {
+  clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0 50%);
+  border-color: transparent !important;
+  outline: none !important;
+}
+.project:not(.project--expanded)::before,
+.skill-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--hex-card) center / 100% 100% no-repeat;
+  content: "";
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.contact__link::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--hex-card) center / 100% 100% no-repeat;
+  content: "";
+  pointer-events: none;
+}
+.project:not(.project--expanded):hover::before,
+.skill-card:hover::before,
+.contact__link:hover::after {
+  background-image: var(--hex-card-hover);
+}
+/* le contenu s'écarte un peu des pointes de l'hexagone */
+.contact__link {
+  padding-inline: clamp(36px, 6%, 56px);
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Finitions « grimoire », d'après les références dark academia /      */
+/* néo-gothique : joyaux aux pointes, lueur de bougie, survols dorés    */
+/* ------------------------------------------------------------------ */
+
+/* Joyaux dorés aux pointes et au sommet des cartes hexagonales */
+.project:not(.project--expanded)::before,
+.skill-card::before,
+.contact__link::after {
+  background:
+    radial-gradient(circle at 1.2% 50%, var(--accent) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 98.8% 50%, var(--accent) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 50% 2.4%, color-mix(in srgb, var(--accent) 80%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 50% 97.6%, color-mix(in srgb, var(--accent) 80%, transparent) 0 2px, transparent 3px),
+    var(--hex-card) center / 100% 100% no-repeat;
+}
+.project:not(.project--expanded):hover::before,
+.skill-card:hover::before,
+.contact__link:hover::after {
+  background:
+    radial-gradient(circle at 1.2% 50%, var(--accent) 0 3px, transparent 6px),
+    radial-gradient(circle at 98.8% 50%, var(--accent) 0 3px, transparent 6px),
+    radial-gradient(circle at 50% 2.4%, var(--accent) 0 2.5px, transparent 4px),
+    radial-gradient(circle at 50% 97.6%, var(--accent) 0 2.5px, transparent 4px),
+    var(--hex-card-hover) center / 100% 100% no-repeat;
+}
+
+/* Survol des cartes : lueur intérieure chaude, comme une bougie approchée de la page */
+.project:not(.project--expanded),
+.skill-card,
+.contact__link {
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease,
+    box-shadow 0.5s ease;
+}
+.project:not(.project--expanded):hover,
+.skill-card:hover,
+.contact__link:hover {
+  box-shadow:
+    inset 0 0 80px color-mix(in srgb, var(--accent) 14%, transparent),
+    inset 0 -40px 80px color-mix(in srgb, var(--oxblood, #7a2e3f) 22%, transparent);
+}
+
+/* Boutons secondaires : remplissage doré au survol */
+.btn:not(.btn--primary) {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+.btn:not(.btn--primary):hover {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Petits libellés en capitales : un léger halo doré, comme de l'encre métallique */
+.eyebrow {
+  text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* Lueur de bougie : le vignettage respire très lentement */
+@keyframes candle {
+  0%, 100% { opacity: 1; }
+  23% { opacity: 0.9; }
+  41% { opacity: 0.97; }
+  62% { opacity: 0.88; }
+  80% { opacity: 0.95; }
+}
+body::after {
+  animation: candle 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Compétences : composition centrée, comme une page de grimoire        */
+/* ------------------------------------------------------------------ */
+.skill-card {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "num" "title" "body";
+  grid-template-rows: auto;
+  align-content: center;
+  justify-items: center;
+  row-gap: 6px;
+  min-height: min(50vh, 420px);
+  padding: clamp(32px, 4vw, 56px) clamp(56px, 10%, 140px);
+  text-align: center;
+}
+.skill-card__number {
+  color: var(--accent);
+  font-size: clamp(2.6rem, 4.4vw, 3.8rem);
+  line-height: 0.9;
+  -webkit-text-stroke: 0;
+}
+.skill-card__title {
+  align-self: auto;
+}
+.skill-card__title::after {
+  display: block;
+  width: min(220px, 60vw);
+  height: 22px;
+  margin: 14px auto 0;
+  background: var(--accent);
+  content: "";
+  opacity: 0.7;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M0 12H90M150 12H240'/%3E%3Cpath d='M90 12c6-9 15-9 19 0c-4 9-13 9-19 0zM150 12c-6-9-15-9-19 0c4 9 13 9 19 0z'/%3E%3C/g%3E%3Cpath d='M120 2l7 10-7 10-7-10z'/%3E%3Ccircle cx='4' cy='12' r='2'/%3E%3Ccircle cx='236' cy='12' r='2'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24'%3E%3Cg fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M0 12H90M150 12H240'/%3E%3Cpath d='M90 12c6-9 15-9 19 0c-4 9-13 9-19 0zM150 12c-6-9-15-9-19 0c4 9 13 9 19 0z'/%3E%3C/g%3E%3Cpath d='M120 2l7 10-7 10-7-10z'/%3E%3Ccircle cx='4' cy='12' r='2'/%3E%3Ccircle cx='236' cy='12' r='2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.skill-card__body {
+  align-items: center;
+  gap: 16px;
+  max-width: 58ch;
+  margin-top: 8px;
+}
+.skill-card__tags,
+.skill-card__links {
+  justify-content: center;
+}
+.skill-card__link {
+  align-self: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* Réseaux : cartes rectangulaires d'origine (sans hexagone)           */
+/* ------------------------------------------------------------------ */
+.contact__link {
+  clip-path: none;
+  padding: 26px 28px;
+  border-color: var(--line) !important;
+  outline: 1px solid color-mix(in srgb, var(--accent) 22%, transparent) !important;
+  outline-offset: -9px;
+  box-shadow: none !important;
+}
+.contact__link:hover {
+  border-color: var(--accent) !important;
+  outline-color: color-mix(in srgb, var(--accent) 55%, transparent) !important;
+}
+.contact__link::after {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Cartes projet : format « carte de tarot »                           */
+/* ------------------------------------------------------------------ */
+.projects .project:not(.project--expanded) {
+  flex-basis: clamp(260px, 31vw, 380px);
+  height: min(100%, 600px);
+  clip-path: none;
+  border: 1px solid var(--accent) !important;
+  outline: 1px solid color-mix(in srgb, var(--accent) 45%, transparent) !important;
+  outline-offset: -10px;
+  background: var(--panel);
+}
+/* coins ornés */
+.projects .project:not(.project--expanded)::before,
+.projects .project:not(.project--expanded):hover::before {
+  inset: 6px;
+  background:
+    linear-gradient(45deg, transparent 45%, var(--accent) 45% 55%, transparent 55%) left top / 14px 14px no-repeat,
+    linear-gradient(45deg, transparent 45%, var(--accent) 45% 55%, transparent 55%) right bottom / 14px 14px no-repeat,
+    linear-gradient(-45deg, transparent 45%, var(--accent) 45% 55%, transparent 55%) right top / 14px 14px no-repeat,
+    linear-gradient(-45deg, transparent 45%, var(--accent) 45% 55%, transparent 55%) left bottom / 14px 14px no-repeat;
+}
+.projects .project:not(.project--expanded) .project__cover {
+  inset: 18px 18px 124px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.projects .project:not(.project--expanded) .project__cover::after {
+  background: linear-gradient(180deg, rgba(8, 7, 5, 0.35), transparent 22%);
+}
+.projects .project:not(.project--expanded) .project__open {
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 24px 26px;
+  text-align: center;
+}
+.projects .project:not(.project--expanded) .project__copy {
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  min-height: 84px;
+}
+.projects .project:not(.project--expanded) .project__title {
+  color: var(--ink);
+  font-size: clamp(1.7rem, 2.4vw, 2.3rem);
+}
+.projects .project:not(.project--expanded) .project__category {
+  color: var(--accent);
+  font-size: 0.62rem;
+}
+.projects .project:not(.project--expanded) .project__number {
+  top: 5px;
+  z-index: 5;
+  left: 50%;
+  border-color: var(--accent);
+  background: var(--panel);
+  color: var(--accent);
+  backdrop-filter: none;
+  transform: translateX(-50%);
+}
+.projects .project:not(.project--expanded) .project__mark {
+  top: 30px;
+  right: 30px;
+  width: 38px;
+}
+.projects .project:not(.project--expanded) .project__soon {
+  justify-self: center;
+}
+@media (max-width: 899px) {
+  .projects .project:not(.project--expanded) {
+    flex: none;
+    width: min(100%, 360px);
+    height: 520px;
+    margin-inline: auto;
   }
 }

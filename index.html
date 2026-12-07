@@ -9,7 +9,7 @@
       content="Portfolio de Hakim Elkhia, étudiant en MMI : communication visuelle, design graphique, photographie et création web. Projets, compétences et contact."
     />
     <meta name="author" content="Hakim Elkhia" />
-    <meta name="theme-color" content="#0a0907" />
+    <meta name="theme-color" content="#120e0a" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content="Hakim Elkhia — Portfolio" />
@@ -18,10 +18,9 @@
       property="og:description"
       content="Communication visuelle, design graphique, photographie et création web."
     />
-    <!-- À la mise en ligne : remplace ces chemins par l'adresse complète du site
-         (https://…/assets/apercu.jpg) et ajoute <link rel="canonical"> + og:url.
-         Les réseaux sociaux n'affichent l'aperçu qu'avec une adresse absolue. -->
-    <meta property="og:image" content="assets/apercu.jpg" />
+    <link rel="canonical" href="https://hakimelkhiaa-boop.github.io/Portfolio/" />
+    <meta property="og:url" content="https://hakimelkhiaa-boop.github.io/Portfolio/" />
+    <meta property="og:image" content="https://hakimelkhiaa-boop.github.io/Portfolio/assets/apercu.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -29,6 +28,7 @@
       content="Hakim Elkhia, portfolio : design graphique, photographie, création web."
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://hakimelkhiaa-boop.github.io/Portfolio/assets/apercu.jpg" />
     <link
       rel="icon"
       type="image/svg+xml"
@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=DM+Sans:wght@400;500;700&amp;family=DM+Mono:wght@400;500&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Pirata+One&amp;family=Italianno&amp;family=EB+Garamond:ital,wght@0,400..700;1,400..700&amp;family=Cinzel:wght@400..700&amp;display=swap"
       rel="stylesheet"
     />
     <script>
@@ -59,14 +59,14 @@
         } catch (error) {}
       })();
     </script>
-    <!-- ?v=3 : à augmenter après chaque modification, pour que le navigateur ne garde pas
+    <!-- ?v=56 : à augmenter après chaque modification, pour que le navigateur ne garde pas
          l'ancienne version en mémoire. -->
-    <link rel="stylesheet" href="css/portefolio.css?v=3" />
-    <script defer src="js/projects.js?v=3"></script>
-    <script defer src="js/theme.js?v=3"></script>
-    <script defer src="js/site.js?v=3"></script>
-    <script defer src="js/pluie-or.js?v=3"></script>
-    <script defer src="js/lampe-torche.js?v=3"></script>
+    <link rel="stylesheet" href="css/portefolio.css?v=56" />
+    <script defer src="js/projects.js?v=56"></script>
+    <script defer src="js/theme.js?v=56"></script>
+    <script defer src="js/site.js?v=56"></script>
+    <script defer src="js/pluie-or.js?v=56"></script>
+    <script defer src="js/lampe-torche.js?v=56"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -95,6 +95,8 @@
 
     <!-- Fond animé : la ruche (dessinée par site.js) et un léger grain. -->
     <canvas id="hive" aria-hidden="true"></canvas>
+    <!-- Grand mot de la section en cours, en fond (dessiné par site.js) -->
+    <div class="section-word" aria-hidden="true"><span class="section-word__text"></span></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -255,11 +257,11 @@
           <dl class="about__stats">
             <div>
               <dt>Projets</dt>
-              <dd data-count="6">00</dd>
+              <dd data-count="6">06</dd>
             </div>
             <div>
               <dt>Domaines</dt>
-              <dd data-count="3">00</dd>
+              <dd data-count="4">04</dd>
             </div>
             <div>
               <dt>Cursus</dt>
@@ -274,7 +276,7 @@
         <div class="projects__pin">
           <header class="projects__heading">
             <div>
-              <p class="eyebrow">2025—2026</p>
+              <p class="eyebrow">2025–2026</p>
               <h2 class="projects__title split" id="projects-title">
                 Mes <em>projets</em> / <em>passions</em>
               </h2>
@@ -284,7 +286,7 @@
                 Des projets réalisés pendant mes études.
               </p>
               <div class="projects__counter" aria-hidden="true">
-                <b>01</b> / 06
+                <b>I</b> / VI
               </div>
               <div class="projects__bar" aria-hidden="true"></div>
             </div>
@@ -342,7 +344,7 @@
                 aria-expanded="false"
                 aria-labelledby="project-title-01"
               >
-                <span class="project__number">01</span>
+                <span class="project__number">I</span>
                 <span class="project__copy">
                   <span class="project__category"
                     >Projet collectif · Communication visuelle</span
@@ -430,7 +432,7 @@
                 aria-expanded="false"
                 aria-labelledby="project-title-02"
               >
-                <span class="project__number">02</span>
+                <span class="project__number">II</span>
                 <span class="project__copy">
                   <span class="project__category"
                     >Photographie personnelle</span
@@ -441,8 +443,8 @@
                       <strong class="project__contribution-label"
                         >Projet personnel</strong
                       >
-                      Sélection de neuf photographies prises pendant mon temps
-                      libre.
+                      Mettre en valeur et capturer un moment : une sélection de
+                      dix photographies prises pendant mon temps libre.
                     </span>
                   </span>
                 </span>
@@ -458,15 +460,19 @@
                 </p>
                 <div class="project__images">
                   <figure class="project__photo">
-                    <img src="assets/photo-01.webp" alt="Voie lactée au-dessus d’un toit sombre, sous un ciel orangé." width="1600" height="1067" loading="lazy" decoding="async" />
+                    <img src="assets/photo-01.webp" alt="Voie lactée au-dessus d’un toit sombre, sous un ciel orangé." width="2400" height="1600" loading="lazy" decoding="async" />
                     <figcaption></figcaption>
                   </figure>
                   <figure class="project__photo">
-                    <img src="assets/photo-02.webp" alt="Voie lactée lumineuse qui traverse verticalement un ciel nocturne." width="1600" height="1067" loading="lazy" decoding="async" />
+                    <img src="assets/photo-02.webp" alt="Voie lactée lumineuse qui traverse verticalement un ciel nocturne." width="2400" height="1600" loading="lazy" decoding="async" />
                     <figcaption></figcaption>
                   </figure>
                   <figure class="project__photo">
-                    <img src="assets/photo-03.webp" alt="Ciel étoilé orangé traversé par la silhouette d’un poteau et de fils électriques." width="1600" height="1067" loading="lazy" decoding="async" />
+                    <img src="assets/photo-03.webp" alt="Ciel étoilé orangé traversé par la silhouette d’un poteau et de fils électriques." width="2400" height="1600" loading="lazy" decoding="async" />
+                    <figcaption></figcaption>
+                  </figure>
+                  <figure class="project__photo">
+                    <img src="assets/photo-26.webp" alt="Ciel nocturne constellé d’étoiles, traversé en diagonale par la Voie lactée." width="2400" height="1600" loading="lazy" decoding="async" />
                     <figcaption></figcaption>
                   </figure>
                   <figure class="project__photo">
@@ -583,7 +589,7 @@
                 aria-expanded="false"
                 aria-labelledby="project-title-03"
               >
-                <span class="project__number">03</span>
+                <span class="project__number">III</span>
                 <span class="project__copy">
                   <span class="project__category">Dessin personnel</span>
                   <span class="project__title" aria-hidden="true">Dessins</span>
@@ -642,7 +648,7 @@
               data-project-id="project-04"
             >
               <div class="project__cover project__cover--empty" aria-hidden="true">
-                <span>04</span>
+                <span>IV</span>
               </div>
               <h3 class="project__heading" id="project-title-04">Stickers</h3>
               <button
@@ -651,7 +657,7 @@
                 aria-expanded="false"
                 aria-labelledby="project-title-04"
               >
-                <span class="project__number">04</span>
+                <span class="project__number">IV</span>
                 <span class="project__copy">
                   <span class="project__category"
                     >Projet universitaire · Stickers</span
@@ -665,9 +671,9 @@
                       <strong class="project__contribution-label"
                         >Ma réalisation</strong
                       >
-                      Créer une série de stickers représentant mes compétences
-                      techniques et comportementales avec Illustrator et
-                      Photoshop.
+                      Huit stickers et un avatar qui représentent mes compétences
+                      techniques et humaines, réalisés sur Illustrator et
+                      Photoshop pour l’impression et le web.
                     </span>
                   </span>
                 </span>
@@ -695,7 +701,7 @@
               data-project-id="project-05"
             >
               <div class="project__cover project__cover--empty" aria-hidden="true">
-                <span>05</span>
+                <span>V</span>
               </div>
               <h3 class="project__heading" id="project-title-05">
                 Création d’un site web
@@ -706,7 +712,7 @@
                 aria-expanded="false"
                 aria-labelledby="project-title-05"
               >
-                <span class="project__number">05</span>
+                <span class="project__number">V</span>
                 <span class="project__copy">
                   <span class="project__category"
                     >Projet universitaire · Web</span
@@ -751,7 +757,7 @@
               data-project-id="project-06"
             >
               <div class="project__cover project__cover--empty" aria-hidden="true">
-                <span>06</span>
+                <span>VI</span>
               </div>
               <h3 class="project__heading" id="project-title-06">
                 Landing Page
@@ -762,7 +768,7 @@
                 aria-expanded="false"
                 aria-labelledby="project-title-06"
               >
-                <span class="project__number">06</span>
+                <span class="project__number">VI</span>
                 <span class="project__copy">
                   <span class="project__category"
                     >Projet universitaire · Création web</span
@@ -819,7 +825,7 @@
         </header>
         <div class="skills__grid">
           <article class="skill-card">
-            <span class="skill-card__number" aria-hidden="true">01</span>
+            <span class="skill-card__number" aria-hidden="true">I</span>
             <h3 class="skill-card__title">Communication visuelle</h3>
             <div class="skill-card__body">
               <p class="skill-card__description">
@@ -844,7 +850,7 @@
           </article>
 
           <article class="skill-card">
-            <span class="skill-card__number" aria-hidden="true">02</span>
+            <span class="skill-card__number" aria-hidden="true">II</span>
             <h3 class="skill-card__title">Design graphique</h3>
             <div class="skill-card__body">
               <p class="skill-card__description">
@@ -869,7 +875,7 @@
           </article>
 
           <article class="skill-card">
-            <span class="skill-card__number" aria-hidden="true">03</span>
+            <span class="skill-card__number" aria-hidden="true">III</span>
             <h3 class="skill-card__title">Photographie</h3>
             <div class="skill-card__body">
               <p class="skill-card__description">
@@ -893,7 +899,7 @@
           </article>
 
           <article class="skill-card">
-            <span class="skill-card__number" aria-hidden="true">04</span>
+            <span class="skill-card__number" aria-hidden="true">IV</span>
             <h3 class="skill-card__title">Création web</h3>
             <div class="skill-card__body">
               <p class="skill-card__description">
@@ -999,9 +1005,50 @@
             identité visuelle et création web. Au plaisir d’échanger,
             <strong translate="no">Hakim ELKHIA</strong>.
           </p>
-          <a class="contact__top" href="#accueil">Retour en haut <span aria-hidden="true">↑</span></a>
+          <div class="contact__footer-links">
+            <button class="contact__legal" type="button" aria-haspopup="dialog" aria-controls="mentions-legales">Mentions légales</button>
+            <a class="contact__top" href="#accueil">Retour en haut <span aria-hidden="true">↑</span></a>
+          </div>
         </div>
         <p class="footer-mark" aria-hidden="true" translate="no">Hakim Elkhia</p>
+        <!-- Mentions légales (obligatoires, loi pour la confiance dans l'économie numérique, art. 6) -->
+        <dialog class="legal" id="mentions-legales" aria-labelledby="mentions-legales__titre">
+          <div class="legal__inner">
+            <button class="legal__close" type="button" aria-label="Fermer les mentions légales">×</button>
+            <h2 class="legal__title" id="mentions-legales__titre">Mentions légales</h2>
+            <h3>Éditeur du site</h3>
+            <p>
+              <span translate="no">Hakim Elkhia</span>, étudiant en BUT Métiers du Multimédia et de l’Internet.
+              Site personnel et non commercial.
+            </p>
+            <p>Contact : <a href="mailto:hakimelkhia.pro@gmail.com" translate="no">hakimelkhia.pro@gmail.com</a></p>
+            <h3>Hébergement</h3>
+            <p>
+              <span translate="no">GitHub, Inc.</span> (GitHub Pages), 88 Colin P. Kelly Jr. Street,
+              San Francisco, CA 94107, États-Unis.
+            </p>
+            <p>Site : <a href="https://github.com" rel="noopener noreferrer" target="_blank" translate="no">github.com</a></p>
+            <h3>Propriété intellectuelle</h3>
+            <p>
+              Les textes, visuels et photographies de ce site appartiennent à <span translate="no">Hakim Elkhia</span>,
+              sauf mention contraire. Toute reproduction sans autorisation est interdite.
+            </p>
+            <p>
+              Crédit : l’illustration d’Icare (scène d’ouverture et accueil) provient
+              d’<span translate="no">Adobe Stock</span>.
+            </p>
+            <h3>Données personnelles et cookies</h3>
+            <p>
+              Ce site ne collecte aucune donnée personnelle et ne dépose aucun cookie. Seules vos préférences
+              d’affichage (thème, langue) sont enregistrées dans votre navigateur, sans être transmises.
+            </p>
+            <p>
+              Les polices de caractères sont chargées depuis Google Fonts : votre navigateur communique alors
+              votre adresse IP aux serveurs de Google.
+            </p>
+            <p class="legal__date">Dernière mise à jour : novembre 2026.</p>
+          </div>
+        </dialog>
       </section>
     </main>
     <!-- Version anglaise : si le navigateur n'est pas réglé en français, la page passe en
@@ -1077,7 +1124,7 @@
           "Photos": "Photos",
           "Photographie personnelle": "Personal photography",
           "Projet personnel": "Personal project",
-          "Sélection de neuf photographies prises pendant mon temps libre.": "A selection of nine photographs taken in my free time.",
+          "Mettre en valeur et capturer un moment : une sélection de dix photographies prises pendant mon temps libre.": "Capturing a moment and bringing it to light: a selection of ten photographs taken in my free time.",
           "Dessins": "Drawings",
           "Dessin personnel": "Personal drawing",
           "Pratique personnelle": "Personal practice",
@@ -1085,8 +1132,8 @@
             "I draw in my free time, following whatever ideas come to mind.",
           "Projet universitaire · Stickers": "University project · Stickers",
           "Ma réalisation": "What I made",
-          "Créer une série de stickers représentant mes compétences techniques et comportementales avec Illustrator et Photoshop.":
-            "Creating a series of stickers showing my technical and soft skills, with Illustrator and Photoshop.",
+          "Huit stickers et un avatar qui représentent mes compétences techniques et humaines, réalisés sur Illustrator et Photoshop pour l’impression et le web.":
+            "Eight stickers and an avatar showing my technical and soft skills, made in Illustrator and Photoshop for both print and web.",
           "Création d’un site web": "Building a website",
           "Projet universitaire · Web": "University project · Web",
           "Déroulé du projet universitaire": "How the university project went",
@@ -1160,6 +1207,30 @@
           "Vous avez trouvé un secret ✦": "You found a secret ✦",
           "Vous m’avez trouvé ✦": "You found me ✦",
           "Vous l’avez trouvé ✦": "You found it ✦",
+          "Mentions légales": "Legal notice",
+          "Fermer les mentions légales": "Close the legal notice",
+          "Éditeur du site": "Site publisher",
+          ", étudiant en BUT Métiers du Multimédia et de l’Internet. Site personnel et non commercial.":
+            ", student in a Multimedia and Internet degree (BUT MMI). Personal, non-commercial website.",
+          "Contact :": "Contact:",
+          "Hébergement": "Hosting",
+          "(GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.":
+            "(GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.",
+          "Site :": "Website:",
+          "Propriété intellectuelle": "Intellectual property",
+          "Les textes, visuels et photographies de ce site appartiennent à": "The texts, visuals and photographs on this site belong to",
+          ", sauf mention contraire. Toute reproduction sans autorisation est interdite.":
+            ", unless stated otherwise. Any reproduction without permission is prohibited.",
+          "Crédit : l’illustration d’Icare (scène d’ouverture et accueil) provient d’":
+            "Credit: the Icarus illustration (opening scene and home page) comes from ",
+          "Données personnelles et cookies": "Personal data and cookies",
+          "Ce site ne collecte aucune donnée personnelle et ne dépose aucun cookie. Seules vos préférences d’affichage (thème, langue) sont enregistrées dans votre navigateur, sans être transmises.":
+            "This site collects no personal data and sets no cookies. Only your display preferences (theme, language) are stored in your browser, and they are never sent anywhere.",
+          "Les polices de caractères sont chargées depuis Google Fonts : votre navigateur communique alors votre adresse IP aux serveurs de Google.":
+            "The fonts are loaded from Google Fonts: your browser therefore shares your IP address with Google’s servers.",
+          "Dernière mise à jour : novembre 2026.": "Last updated: November 2026.",
+          "Icare tombe et un soleil se lève à sa place.": "Icarus falls and a sun rises in his place.",
+          "Icare revient.": "Icarus comes back.",
           "Rallumer · Échap": "Lights on · Esc",
           "Lampe torche · cherchez le message caché": "Flashlight · find the hidden message",
           "Planche de formes 3D colorées servant de base aux affiches de Rock en Seine.":
@@ -1173,6 +1244,8 @@
           "Voie lactée au-dessus d’un toit sombre, sous un ciel orangé.": "The Milky Way above a dark roof, under an orange sky.",
           "Voie lactée lumineuse qui traverse verticalement un ciel nocturne.": "A bright Milky Way crossing a night sky vertically.",
           "Ciel étoilé orangé traversé par la silhouette d’un poteau et de fils électriques.": "Orange starry sky crossed by the silhouette of a pole and power lines.",
+          "Ciel nocturne constellé d’étoiles, traversé en diagonale par la Voie lactée.":
+            "Night sky full of stars, crossed diagonally by the Milky Way.",
           "Champ éclairé et arbres sous un ciel nocturne traversé par des fils électriques.": "Lit field and trees under a night sky crossed by power lines.",
           "Champ et arbres sous un ciel étoilé, vus derrière une clôture.": "Field and trees under a starry sky, seen behind a fence.",
           "Silhouette d’un pin sous un ciel étoilé traversé par des câbles aériens.": "Silhouette of a pine tree under a starry sky crossed by overhead cables.",
