@@ -46,8 +46,23 @@
         var root = document.documentElement;
         root.classList.add("js");
         try {
-          if (localStorage.getItem("portfolio-theme") === "light") {
+          // Thème : celui passé par le changement de langue (?theme=), sinon celui mémorisé.
+          var params = new URLSearchParams(location.search);
+          var passedTheme = params.get("theme");
+          if (passedTheme === "light" || (!passedTheme && localStorage.getItem("portfolio-theme") === "light")) {
             root.dataset.theme = "light";
+          }
+          var passedScroll = params.get("y");
+          // Sceau de cire du changement de langue : redessiné sur le bouton FR / EN (fin de page).
+          var seal = params.get("seal");
+          if (seal && !matchMedia("(prefers-reduced-motion: reduce)").matches) window.__langSeal = seal.slice(0, 2).toUpperCase();
+          if (passedTheme || passedScroll || seal) {
+            // ces repères ne servent qu'une fois : on les retire de l'adresse
+            params.delete("theme");
+            params.delete("y");
+            params.delete("seal");
+            var rest = params.toString();
+            history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
           }
           if (
             // ?intro dans l'adresse : rejoue l'ouverture (pratique pour la tester).
@@ -56,17 +71,22 @@
           ) {
             root.classList.add("js-loading");
           }
+          // Retour d'un changement de langue : on revient au même endroit de la page.
+          var langSwitch = JSON.parse(sessionStorage.getItem("lang-switch") || "null");
+          sessionStorage.removeItem("lang-switch");
+          if (langSwitch) window.__langScroll = langSwitch.scroll || 0;
+          else if (passedScroll) window.__langScroll = parseInt(passedScroll, 10) || 0;
         } catch (error) {}
       })();
     </script>
-    <!-- ?v=58 : à augmenter après chaque modification, pour que le navigateur ne garde pas
+    <!-- ?v=72 : à augmenter après chaque modification, pour que le navigateur ne garde pas
          l'ancienne version en mémoire. -->
-    <link rel="stylesheet" href="css/portefolio.css?v=58" />
-    <script defer src="js/projects.js?v=58"></script>
-    <script defer src="js/theme.js?v=58"></script>
-    <script defer src="js/site.js?v=58"></script>
-    <script defer src="js/pluie-or.js?v=58"></script>
-    <script defer src="js/lampe-torche.js?v=58"></script>
+    <link rel="stylesheet" href="css/portefolio.css?v=72" />
+    <script defer src="js/projects.js?v=72"></script>
+    <script defer src="js/theme.js?v=72"></script>
+    <script defer src="js/site.js?v=72"></script>
+    <script defer src="js/pluie-or.js?v=72"></script>
+    <script defer src="js/lampe-torche.js?v=72"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -1296,6 +1316,28 @@
         // Bouton FR / EN : il propose l'autre langue et retient le choix.
         var button = document.querySelector(".lang-toggle");
         if (button) {
+          var sealOn = function (text) {
+            var rect = button.getBoundingClientRect();
+            var stamp = document.createElement("div");
+            stamp.className = "wax-seal";
+            stamp.setAttribute("aria-hidden", "true");
+            stamp.textContent = text;
+            stamp.style.left = rect.left + rect.width / 2 + "px";
+            stamp.style.top = rect.top + rect.height / 2 + "px";
+            document.body.appendChild(stamp);
+            return stamp;
+          };
+          if (window.__langSeal) {
+            // page rechargée : l'empreinte est déjà là, puis elle s'efface une fois la page prête
+            var mark = sealOn(window.__langSeal);
+            mark.classList.add("wax-seal--after");
+            window.addEventListener("load", function () {
+              mark.classList.add("is-leaving");
+              setTimeout(function () {
+                mark.remove();
+              }, 900);
+            });
+          }
           var other = lang === "en" ? "fr" : "en";
           button.textContent = other.toUpperCase();
           button.lang = other;
@@ -1304,9 +1346,26 @@
             try {
               localStorage.setItem("portfolio-lang", other);
             } catch (error) {}
+            // La langue, le thème et la position voyagent aussi dans l'adresse : ça marche même
+            // quand le navigateur ne garde rien en mémoire (navigation privée, aperçu…).
             var url = new URL(location.href);
-            url.searchParams.delete("lang");
-            location.href = url.href;
+            url.searchParams.set("lang", other);
+            url.searchParams.set("theme", root.dataset.theme === "light" ? "light" : "dark");
+            url.searchParams.set("y", String(Math.round(window.scrollY)));
+            try {
+              // la page rechargée reprendra au même endroit
+              sessionStorage.setItem("lang-switch", JSON.stringify({ scroll: window.scrollY }));
+            } catch (error) {}
+            if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              location.href = url.href;
+              return;
+            }
+            // Un petit sceau de cire marqué de la nouvelle langue se pose sur le bouton.
+            url.searchParams.set("seal", other);
+            sealOn(other.toUpperCase());
+            setTimeout(function () {
+              location.href = url.href;
+            }, 480);
           });
         }
       })();

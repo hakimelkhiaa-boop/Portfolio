@@ -648,7 +648,7 @@
     maxSize: 620, // taille de référence des réglages exprimés en pixels
     maxArt: 1200, // taille maximale du dessin (px CSS)
     stars: 150,
-    feathers: 18,
+    feathers: 0, // plumes qui tombent : retirées
   };
 
   // Easter egg « Icare » (secondes) : la chute, le lever du soleil, puis (2e fois) le retour.
@@ -2268,6 +2268,8 @@
   readColors();
   resizeHive();
   layoutProjects();
+  // Après un changement de langue, on revient au même endroit (une fois la page mise en place).
+  if (typeof window.__langScroll === "number") window.scrollTo(0, window.__langScroll);
   new MutationObserver(readColors).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 
   let resizeTimer = 0;
